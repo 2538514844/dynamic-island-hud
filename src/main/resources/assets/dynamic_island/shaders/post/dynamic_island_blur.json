@@ -1,0 +1,111 @@
+{
+	"targets": [
+		"island_swap"
+	],
+	"passes": [
+		{
+			"name": "dynamic_island:island_blur",
+			"intarget": "minecraft:main",
+			"outtarget": "island_swap",
+			"use_linear_filter": true,
+			"uniforms": [
+				{
+					"name": "IslandBounds",
+					"values": [0.0, 0.0, 0.0, 0.0]
+				},
+				{
+					"name": "DockLeftBounds",
+					"values": [0.0, 0.0, 0.0, 0.0]
+				},
+				{
+					"name": "DockCenterBounds",
+					"values": [0.0, 0.0, 0.0, 0.0]
+				},
+				{
+					"name": "DockRightBounds",
+					"values": [0.0, 0.0, 0.0, 0.0]
+				},
+				{
+					"name": "ScreenSize",
+					"values": [1.0, 1.0]
+				},
+				{
+					"name": "BlurRadius",
+					"values": [5.5]
+				},
+				{
+					"name": "CornerRadius",
+					"values": [10.5]
+				},
+				{
+					"name": "RingInset",
+					"values": [5.0]
+				},
+				{
+					"name": "DisplacementScale",
+					"values": [26.0]
+				},
+				{
+					"name": "BlurDirection",
+					"values": [1.0, 0.0]
+				},
+				{
+					"name": "LensAmount",
+					"values": [1.0]
+				}
+			]
+		},
+		{
+			"name": "dynamic_island:island_blur",
+			"intarget": "island_swap",
+			"outtarget": "minecraft:main",
+			"use_linear_filter": true,
+			"uniforms": [
+				{
+					"name": "IslandBounds",
+					"values": [0.0, 0.0, 0.0, 0.0]
+				},
+				{
+					"name": "DockLeftBounds",
+					"values": [0.0, 0.0, 0.0, 0.0]
+				},
+				{
+					"name": "DockCenterBounds",
+					"values": [0.0, 0.0, 0.0, 0.0]
+				},
+				{
+					"name": "DockRightBounds",
+					"values": [0.0, 0.0, 0.0, 0.0]
+				},
+				{
+					"name": "ScreenSize",
+					"values": [1.0, 1.0]
+				},
+				{
+					"name": "BlurRadius",
+					"values": [5.5]
+				},
+				{
+					"name": "CornerRadius",
+					"values": [10.5]
+				},
+				{
+					"name": "RingInset",
+					"values": [5.0]
+				},
+				{
+					"name": "DisplacementScale",
+					"values": [26.0]
+				},
+				{
+					"name": "BlurDirection",
+					"values": [0.0, 1.0]
+				},
+				{
+					"name": "LensAmount",
+					"values": [0.0]
+				}
+			]
+		}
+	]
+}

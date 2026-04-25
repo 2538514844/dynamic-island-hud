@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "dynamic_island",
+	"version": "${version}",
+	"name": "Dynamic Island HUD",
+	"description": "A liquid-glass Dynamic Island overlay for Minecraft Fabric.",
+	"authors": [
+		"Weng"
+	],
+	"contact": {},
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"dev.weng.dynamicisland.DynamicIslandClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.16.10",
+		"minecraft": "${minecraft_version}",
+		"java": ">=21",
+		"fabric-api": "*",
+		"owo": ">=0.12.15",
+		"satin": ">=${satin_version}"
+	}
+}

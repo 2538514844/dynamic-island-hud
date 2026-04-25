@@ -1,0 +1,16 @@
+{
+    "vertex": "dynamic_island_goldbounce_rounded_rect",
+    "fragment": "dynamic_island_goldbounce_rounded_rect",
+    "samplers": [
+    ],
+    "uniforms": [
+        { "name": "ModelViewMat", "type": "matrix4x4", "count": 16, "values": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+        { "name": "ProjMat", "type": "matrix4x4", "count": 16, "values": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+        { "name": "ColorModulator", "type": "float", "count": 4, "values": [ 1.0, 1.0, 1.0, 1.0 ] },
+        { "name": "RectSize", "type": "float", "count": 2, "values": [ 1.0, 1.0 ] },
+        { "name": "Radius", "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "Padding", "type": "float", "count": 1, "values": [ 1.0 ] },
+        { "name": "BorderThickness", "type": "float", "count": 1, "values": [ -1.0 ] },
+        { "name": "Smoothness", "type": "float", "count": 1, "values": [ 1.0 ] }
+    ]
+}

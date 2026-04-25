@@ -1,0 +1,86 @@
+plugins {
+	id "fabric-loom" version "${loom_version}"
+	id "maven-publish"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+repositories {
+	maven {
+		name = "Wisp Forest"
+		url = "https://maven.wispforest.io"
+	}
+	maven {
+		name = "Ladysnake"
+		url = "https://maven.ladysnake.org/releases"
+		content {
+			includeGroup "org.ladysnake"
+			includeGroup "io.github.ladysnake"
+			includeGroupByRegex "dev\\.onyxstudios.*"
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${minecraft_version}"
+	mappings "net.fabricmc:yarn:${yarn_mappings}:v2"
+	modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+
+	modImplementation "io.wispforest:owo-lib:${owo_version}"
+	include "io.wispforest:owo-lib:${owo_version}"
+	include "io.wispforest:owo-sentinel:${owo_version}"
+
+	modImplementation("org.ladysnake:satin:${satin_version}") {
+		transitive = false
+	}
+	include("org.ladysnake:satin:${satin_version}") {
+		transitive = false
+	}
+}
+
+processResources {
+	inputs.property "version", project.version
+	inputs.property "minecraft_version", project.minecraft_version
+	inputs.property "owo_version", project.owo_version
+	inputs.property "satin_version", project.satin_version
+
+	filesMatching("fabric.mod.json") {
+		expand inputs.properties
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = 21
+	options.encoding = "UTF-8"
+}
+
+java {
+	withSourcesJar()
+
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+jar {
+	inputs.property "archivesName", project.base.archivesName
+
+	from("LICENSE") {
+		rename { "${it}_${inputs.properties.archivesName}" }
+	}
+}
+
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			artifactId = project.archives_base_name
+			from components.java
+		}
+	}
+}
