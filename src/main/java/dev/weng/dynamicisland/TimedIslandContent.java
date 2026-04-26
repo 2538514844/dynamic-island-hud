@@ -59,9 +59,11 @@ final class TimedIslandContent {
         } else {
             String glyph = type == DynamicIslandManager.ContentType.SUCCESS ? "Y" : "!";
             int glyphX = Math.round(x + 19.0F - textRenderer.getWidth(glyph) / 2.0F);
+            ShapeRenderer.flushGui(context);
             context.drawText(textRenderer, glyph, glyphX, Math.round(y + 14.0F), ShapeRenderer.multiplyAlpha(IslandLayout.TEXT_WHITE, alpha * Math.max(0.35F, iconProgress)), false);
         }
 
+        ShapeRenderer.flushGui(context);
         context.drawText(textRenderer, title, Math.round(x + 38.0F), Math.round(y + 8.0F), ShapeRenderer.multiplyAlpha(IslandLayout.TEXT_WHITE, alpha), false);
         context.drawText(textRenderer, description, Math.round(x + 38.0F), Math.round(y + 23.0F), ShapeRenderer.multiplyAlpha(IslandLayout.TEXT_WHITE, alpha), false);
     }

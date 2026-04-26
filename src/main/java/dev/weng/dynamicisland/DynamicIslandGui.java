@@ -99,11 +99,11 @@ public final class DynamicIslandGui extends Screen {
         float py = cy - panelH / 2.0F;
         int panelColor = ShapeRenderer.multiplyAlpha(ShapeRenderer.argb(island.getColorA(), island.getColorR(), island.getColorG(), island.getColorB()), progress);
 
-        ShapeRenderer.drawRoundedRect(context.getMatrices().peek().getPositionMatrix(), px, py, panelW, panelH, 10.5F, panelColor);
+        LiquidGlassRenderer.draw(context, px, py, panelW, panelH, 10.5F, panelColor);
 
         context.drawCenteredTextWithShadow(textRenderer, "Dynamic Island", (int) cx, (int) py + 12, 0xFFFFFFFF);
         context.drawText(textRenderer, "Title", titleInput.getX() - 6, titleInput.getY() - 14, 0xFFBFC4CC, false);
-        ShapeRenderer.drawRoundedRect(context.getMatrices().peek().getPositionMatrix(), titleInput.getX() - 6, titleInput.getY() - 4, titleInput.getWidth() + 12, titleInput.getHeight() + 8, 8.0F, 0x78000000);
+        AaShapeRenderer.drawRoundedRect(context, titleInput.getX() - 6, titleInput.getY() - 4, titleInput.getWidth() + 12, titleInput.getHeight() + 8, 8.0F, 0x78000000);
         titleInput.render(context, mouseX, mouseY, delta);
 
         for (MiniSlider slider : sliders) {
@@ -179,9 +179,9 @@ public final class DynamicIslandGui extends Screen {
             float thumbW = Math.max(0.0F, Math.min(w, w * percent));
             boolean hovered = contains(mouseX, mouseY);
 
-            ShapeRenderer.drawRoundedRect(context.getMatrices().peek().getPositionMatrix(), x, y, w, h, h / 2.0F, hovered ? 0xA8000000 : 0x84000000);
+            AaShapeRenderer.drawRoundedRect(context, x, y, w, h, h / 2.0F, hovered ? 0xA8000000 : 0x84000000);
             if (thumbW > 3.0F) {
-                ShapeRenderer.drawRoundedRect(context.getMatrices().peek().getPositionMatrix(), x, y, thumbW, h, h / 2.0F, 0xFFE1E7EF);
+                AaShapeRenderer.drawRoundedRect(context, x, y, thumbW, h, h / 2.0F, 0xFFE1E7EF);
             }
 
             MinecraftClient client = MinecraftClient.getInstance();
@@ -227,7 +227,7 @@ public final class DynamicIslandGui extends Screen {
         private void render(DrawContext context, int mouseX, int mouseY) {
             boolean hovered = contains(mouseX, mouseY);
             int color = hovered ? 0xA8FFFFFF : 0x78FFFFFF;
-            ShapeRenderer.drawRoundedRect(context.getMatrices().peek().getPositionMatrix(), x, y, w, h, 7.0F, color);
+            AaShapeRenderer.drawRoundedRect(context, x, y, w, h, 7.0F, color);
 
             MinecraftClient client = MinecraftClient.getInstance();
             int textX = (int) (x + w / 2.0F - client.textRenderer.getWidth(label) / 2.0F);

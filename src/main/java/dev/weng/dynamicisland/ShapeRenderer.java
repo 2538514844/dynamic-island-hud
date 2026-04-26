@@ -1,9 +1,7 @@
 package dev.weng.dynamicisland;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gl.GlUniform;
-import net.minecraft.client.gl.ShaderProgram;
+import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.render.BufferBuilder;
 import net.minecraft.client.render.BufferRenderer;
 import net.minecraft.client.render.GameRenderer;
@@ -13,15 +11,10 @@ import net.minecraft.client.render.VertexFormats;
 import org.joml.Matrix4f;
 import org.joml.Vector2f;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
 public final class ShapeRenderer {
-    private static final float GOLDBOUNCE_PADDING = 1.0F;
-    private static ShaderProgram goldBounceRoundedShader;
-    private static boolean goldBounceShaderFailed;
-
     private ShapeRenderer() {
     }
 
@@ -31,11 +24,7 @@ public final class ShapeRenderer {
         }
 
         float clampedRadius = Math.max(0.0F, Math.min(radius, Math.min(width, height) / 2.0F));
-        try {
-            drawGoldBounceRoundedRect(matrix, x, y, width, height, clampedRadius, GOLDBOUNCE_PADDING, -1.0F, color);
-        } catch (RuntimeException ignored) {
-            drawRoundedRectGeometry(matrix, x, y, width, height, clampedRadius, color);
-        }
+        drawRoundedRectGeometry(matrix, x, y, width, height, clampedRadius, color);
     }
 
     public static void drawSoftRoundedRect(Matrix4f matrix, float x, float y, float width, float height, float radius, int color) {
@@ -58,79 +47,21 @@ public final class ShapeRenderer {
             return;
         }
 
-        try {
-            drawGoldBounceRoundedRect(matrix, x, y, width, height, clampedRadius, Math.max(GOLDBOUNCE_PADDING, t + 1.0F), t, color);
-        } catch (RuntimeException ignored) {
-            drawRoundedRectStrokeGeometry(matrix, x, y, width, height, clampedRadius, t, color);
-        }
+        drawRoundedRectStrokeGeometry(matrix, x, y, width, height, clampedRadius, t, color);
     }
 
-    private static void drawGoldBounceRoundedRect(Matrix4f matrix, float x, float y, float width, float height, float radius, float padding, float borderThickness, int color) {
-        ShaderProgram shader = getGoldBounceRoundedShader();
-        setUniform(shader, "RectSize", width, height);
-        setUniform(shader, "Radius", radius);
-        setUniform(shader, "Padding", padding);
-        setUniform(shader, "BorderThickness", borderThickness);
-        setUniform(shader, "Smoothness", borderThickness >= 0.0F ? 1.35F : 1.0F);
-
-        float drawX = x - padding;
-        float drawY = y - padding;
-        float drawW = width + padding * 2.0F;
-        float drawH = height + padding * 2.0F;
-
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.disableCull();
-        RenderSystem.setShader(() -> shader);
+    public static void restoreGuiState() {
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-
-        Tessellator tessellator = Tessellator.getInstance();
-        BufferBuilder buffer = tessellator.begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
-        buffer.vertex(matrix, drawX, drawY + drawH, 0.0F).texture(0.0F, 1.0F).color(color);
-        buffer.vertex(matrix, drawX + drawW, drawY + drawH, 0.0F).texture(1.0F, 1.0F).color(color);
-        buffer.vertex(matrix, drawX + drawW, drawY, 0.0F).texture(1.0F, 0.0F).color(color);
-        buffer.vertex(matrix, drawX, drawY, 0.0F).texture(0.0F, 0.0F).color(color);
-        BufferRenderer.drawWithGlobalProgram(buffer.end());
-
+        RenderSystem.resetTextureMatrix();
+        RenderSystem.defaultBlendFunc();
+        RenderSystem.enableBlend();
         RenderSystem.enableCull();
-        RenderSystem.disableBlend();
+        RenderSystem.setShader(GameRenderer::getPositionColorProgram);
     }
 
-    private static ShaderProgram getGoldBounceRoundedShader() {
-        if (goldBounceRoundedShader != null) {
-            return goldBounceRoundedShader;
-        }
-        if (goldBounceShaderFailed) {
-            throw new IllegalStateException("GoldBounce rounded shader is unavailable");
-        }
-
-        MinecraftClient client = MinecraftClient.getInstance();
-        if (client == null || client.getResourceManager() == null) {
-            goldBounceShaderFailed = true;
-            throw new IllegalStateException("Minecraft resource manager is unavailable");
-        }
-
-        try {
-            goldBounceRoundedShader = new ShaderProgram(client.getResourceManager(), "dynamic_island_goldbounce_rounded_rect", VertexFormats.POSITION_TEXTURE_COLOR);
-            return goldBounceRoundedShader;
-        } catch (IOException exception) {
-            goldBounceShaderFailed = true;
-            throw new IllegalStateException("Unable to load GoldBounce rounded shader", exception);
-        }
-    }
-
-    private static void setUniform(ShaderProgram shader, String name, float value) {
-        GlUniform uniform = shader.getUniform(name);
-        if (uniform != null) {
-            uniform.set(value);
-        }
-    }
-
-    private static void setUniform(ShaderProgram shader, String name, float x, float y) {
-        GlUniform uniform = shader.getUniform(name);
-        if (uniform != null) {
-            uniform.set(x, y);
-        }
+    public static void flushGui(DrawContext context) {
+        context.draw();
+        restoreGuiState();
     }
 
     private static void drawRoundedRectGeometry(Matrix4f matrix, float x, float y, float width, float height, float radius, int color) {
@@ -170,8 +101,7 @@ public final class ShapeRenderer {
 
         buffer.vertex(matrix, right, y, 0.0F).color(color);
         BufferRenderer.drawWithGlobalProgram(buffer.end());
-        RenderSystem.enableCull();
-        RenderSystem.disableBlend();
+        restoreGuiState();
     }
 
     private static void drawRoundedRectStrokeGeometry(Matrix4f matrix, float x, float y, float width, float height, float clampedRadius, float thickness, int color) {
@@ -205,8 +135,7 @@ public final class ShapeRenderer {
         }
 
         BufferRenderer.drawWithGlobalProgram(buffer.end());
-        RenderSystem.enableCull();
-        RenderSystem.disableBlend();
+        restoreGuiState();
     }
 
     private static List<Vector2f> roundedRectPoints(float x, float y, float width, float height, float radius, int segments) {

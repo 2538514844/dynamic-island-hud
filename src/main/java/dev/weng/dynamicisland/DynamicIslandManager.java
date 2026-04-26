@@ -8,7 +8,6 @@ import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.network.PlayerListEntry;
 import org.joml.Matrix4f;
-import org.ladysnake.satin.api.managed.ManagedShaderEffect;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -39,7 +38,7 @@ public final class DynamicIslandManager {
 
     public void render(DrawContext context) {
         MinecraftClient client = MinecraftClient.getInstance();
-        if (client == null || client.world == null || client.textRenderer == null) {
+        if (client == null || client.world == null || client.player == null || client.textRenderer == null) {
             containerPreview.clear();
             return;
         }
@@ -57,14 +56,6 @@ public final class DynamicIslandManager {
         }
 
         renderer.render(context, currentState(alpha), backgroundColor(), title, defaultMeta, textSpacing, contents);
-    }
-
-    public void renderBlur(ManagedShaderEffect blurEffect, float tickDelta) {
-        if (blurEffect == null || visibleAnimation.getOutput() <= 0.01D) {
-            return;
-        }
-
-        renderer.renderBlur(blurEffect, currentState((float) visibleAnimation.getOutput()), tickDelta);
     }
 
     public void addContent(ContentType type, String title, String description, long timeMs) {

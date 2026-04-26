@@ -1,0 +1,24 @@
+{
+    "vertex": "dynamic_island:liquid_glass",
+    "fragment": "dynamic_island:liquid_glass",
+    "samplers": [
+        { "name": "Sampler0" }
+    ],
+    "uniforms": [
+        { "name": "ModelViewMat", "type": "matrix4x4", "count": 16, "values": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+        { "name": "ProjMat", "type": "matrix4x4", "count": 16, "values": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+        { "name": "ColorModulator", "type": "float", "count": 4, "values": [ 1.0, 1.0, 1.0, 1.0 ] },
+        { "name": "UseBackdrop", "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "ScreenSize", "type": "float", "count": 2, "values": [ 1.0, 1.0 ] },
+        { "name": "GuiScale", "type": "float", "count": 2, "values": [ 1.0, 1.0 ] },
+        { "name": "RectSize", "type": "float", "count": 2, "values": [ 1.0, 1.0 ] },
+        { "name": "Radius", "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "Padding", "type": "float", "count": 1, "values": [ 9.0 ] },
+        { "name": "RingInset", "type": "float", "count": 1, "values": [ 7.5 ] },
+        { "name": "BlurRadius", "type": "float", "count": 1, "values": [ 5.2 ] },
+        { "name": "DisplacementScale", "type": "float", "count": 1, "values": [ 30.0 ] },
+        { "name": "LensStrength", "type": "float", "count": 1, "values": [ 2.35 ] },
+        { "name": "GlassOpacity", "type": "float", "count": 1, "values": [ 1.25 ] },
+        { "name": "HighlightStrength", "type": "float", "count": 1, "values": [ 0.10 ] }
+    ]
+}

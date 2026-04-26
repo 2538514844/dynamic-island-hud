@@ -106,7 +106,9 @@ final class ContainerPreview {
             }
 
             if (!stack.isEmpty()) {
+                ShapeRenderer.flushGui(context);
                 context.drawItem(stack, slotX, slotY);
+                ShapeRenderer.flushGui(context);
                 context.drawItemInSlot(textRenderer, stack, slotX, slotY);
             }
         }
@@ -114,6 +116,7 @@ final class ContainerPreview {
         if (empty) {
             String text = "Empty...";
             int emptyY = inventoryGrid ? rows * 10 - 3 : 20;
+            ShapeRenderer.flushGui(context);
             context.drawText(textRenderer, text, Math.round(90.0F - textRenderer.getWidth(text) / 2.0F), emptyY, ShapeRenderer.multiplyAlpha(IslandLayout.TEXT_WHITE, alpha), false);
         }
     }

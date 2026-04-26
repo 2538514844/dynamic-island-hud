@@ -20,7 +20,6 @@
 		"minecraft": "${minecraft_version}",
 		"java": ">=21",
 		"fabric-api": "*",
-		"owo": ">=0.12.15",
-		"satin": ">=${satin_version}"
+		"owo": ">=0.12.15"
 	}
 }

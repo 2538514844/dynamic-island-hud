@@ -35,20 +35,12 @@ dependencies {
 	modImplementation "io.wispforest:owo-lib:${owo_version}"
 	include "io.wispforest:owo-lib:${owo_version}"
 	include "io.wispforest:owo-sentinel:${owo_version}"
-
-	modImplementation("org.ladysnake:satin:${satin_version}") {
-		transitive = false
-	}
-	include("org.ladysnake:satin:${satin_version}") {
-		transitive = false
-	}
 }
 
 processResources {
 	inputs.property "version", project.version
 	inputs.property "minecraft_version", project.minecraft_version
 	inputs.property "owo_version", project.owo_version
-	inputs.property "satin_version", project.satin_version
 
 	filesMatching("fabric.mod.json") {
 		expand inputs.properties

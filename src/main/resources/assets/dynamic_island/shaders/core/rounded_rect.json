@@ -1,6 +1,6 @@
 {
-    "vertex": "dynamic_island_goldbounce_rounded_rect",
-    "fragment": "dynamic_island_goldbounce_rounded_rect",
+    "vertex": "dynamic_island:rounded_rect",
+    "fragment": "dynamic_island:rounded_rect",
     "samplers": [
     ],
     "uniforms": [
