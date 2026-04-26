@@ -25,10 +25,7 @@ public final class DynamicIslandManager {
     private float textSpacing = 3.0F;
     private float paddingW = 29.0F;
     private float paddingH = 8.0F;
-    private int colorR;
-    private int colorG;
-    private int colorB;
-    private int colorA = 31;
+    private int colorA = 255;
 
     private boolean visible = true;
     private float renderX;
@@ -116,27 +113,27 @@ public final class DynamicIslandManager {
     }
 
     public int getColorR() {
-        return colorR;
+        return 0;
     }
 
     public void setColorR(int colorR) {
-        this.colorR = ShapeRenderer.clamp(colorR, 0, 255);
+        // Background color is intentionally locked to pure black.
     }
 
     public int getColorG() {
-        return colorG;
+        return 0;
     }
 
     public void setColorG(int colorG) {
-        this.colorG = ShapeRenderer.clamp(colorG, 0, 255);
+        // Background color is intentionally locked to pure black.
     }
 
     public int getColorB() {
-        return colorB;
+        return 0;
     }
 
     public void setColorB(int colorB) {
-        this.colorB = ShapeRenderer.clamp(colorB, 0, 255);
+        // Background color is intentionally locked to pure black.
     }
 
     public int getColorA() {
@@ -144,7 +141,7 @@ public final class DynamicIslandManager {
     }
 
     public void setColorA(int colorA) {
-        this.colorA = ShapeRenderer.clamp(colorA, 6, 150);
+        this.colorA = ShapeRenderer.clamp(colorA, 0, 255);
     }
 
     public static void drawCleanRoundedRect(Matrix4f matrix, float x, float y, float width, float height, float radius, int color) {
@@ -220,7 +217,7 @@ public final class DynamicIslandManager {
     }
 
     private int backgroundColor() {
-        return ShapeRenderer.argb(colorA, colorR, colorG, colorB);
+        return ShapeRenderer.argb(colorA, 0, 0, 0);
     }
 
     private static String clean(String value, String fallback) {

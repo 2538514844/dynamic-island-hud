@@ -4,8 +4,8 @@ Fabric client mod for Minecraft 1.21.1.
 
 ## Features
 
-- Top-center Dynamic Island HUD with a liquid-glass card style.
-- Framebuffer-sampled blur/refraction for the island glass surface.
+- Top-center Dynamic Island HUD with a solid pure-black card style.
+- Adjustable black background opacity from the built-in settings screen.
 - GPU SDF rounded-rectangle rendering for anti-aliased island and GUI shapes.
 - Smooth Eris-style width, height, and show/hide animation.
 - Priority-based island content queue with timed info/success/warning notices.
@@ -36,6 +36,6 @@ The Dynamic Island behavior was ported from Jon_awa's MIT-licensed
 `DynamicIsland-System-for-mc-hacked-client` concept and adapted for Fabric
 1.21.1.
 
-The liquid-glass edge displacement field is inspired by Shu Ding's
-MIT-licensed `liquid-glass` SVG filter demo and translated into a Minecraft
-core shader.
+The previous liquid-glass branch kept its shader translation in the codebase,
+but this branch renders the island as a solid black SDF-rounded surface by
+default.

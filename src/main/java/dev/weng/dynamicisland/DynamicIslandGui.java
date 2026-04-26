@@ -45,15 +45,12 @@ public final class DynamicIslandGui extends Screen {
         sliders.add(new MiniSlider(cx - 112, py + 68, 224, 12, "Island Y", 0, 120, island.getIslandY(), island::setIslandY));
         sliders.add(new MiniSlider(cx - 112, py + 94, 224, 12, "Text Gap", 0, 32, island.getTextSpacing(), island::setTextSpacing));
         sliders.add(new MiniSlider(cx - 112, py + 120, 224, 12, "Padding", 10, 120, island.getPaddingW(), island::setPaddingW));
-        sliders.add(new MiniSlider(cx - 112, py + 146, 104, 12, "Red", 0, 255, island.getColorR(), value -> island.setColorR(value.intValue())));
-        sliders.add(new MiniSlider(cx + 8, py + 146, 104, 12, "Green", 0, 255, island.getColorG(), value -> island.setColorG(value.intValue())));
-        sliders.add(new MiniSlider(cx - 112, py + 172, 104, 12, "Blue", 0, 255, island.getColorB(), value -> island.setColorB(value.intValue())));
-        sliders.add(new MiniSlider(cx + 8, py + 172, 104, 12, "Alpha", 6, 150, island.getColorA(), value -> island.setColorA(value.intValue())));
+        sliders.add(new MiniSlider(cx - 112, py + 146, 224, 12, "Black Opacity", 0, 255, island.getColorA(), value -> island.setColorA(value.intValue())));
 
         buttons.clear();
-        buttons.add(new MiniButton(cx - 112, py + 205, 68, 18, "Info", () -> island.addContent(DynamicIslandManager.ContentType.INFO, "Info", "Dynamic Island event", 2200L)));
-        buttons.add(new MiniButton(cx - 34, py + 205, 68, 18, "Success", () -> island.addContent(DynamicIslandManager.ContentType.SUCCESS, "Success", "Action completed", 2200L)));
-        buttons.add(new MiniButton(cx + 44, py + 205, 68, 18, "Warning", () -> island.addContent(DynamicIslandManager.ContentType.WARNING, "Warning", "Something changed", 2200L)));
+        buttons.add(new MiniButton(cx - 112, py + 185, 68, 18, "Info", () -> island.addContent(DynamicIslandManager.ContentType.INFO, "Info", "Dynamic Island event", 2200L)));
+        buttons.add(new MiniButton(cx - 34, py + 185, 68, 18, "Success", () -> island.addContent(DynamicIslandManager.ContentType.SUCCESS, "Success", "Action completed", 2200L)));
+        buttons.add(new MiniButton(cx + 44, py + 185, 68, 18, "Warning", () -> island.addContent(DynamicIslandManager.ContentType.WARNING, "Warning", "Something changed", 2200L)));
     }
 
     @Override
@@ -94,12 +91,12 @@ public final class DynamicIslandGui extends Screen {
         matrices.translate(-cx, -cy, 0.0F);
 
         float panelW = 272.0F;
-        float panelH = 245.0F;
+        float panelH = 225.0F;
         float px = cx - panelW / 2.0F;
         float py = cy - panelH / 2.0F;
-        int panelColor = ShapeRenderer.multiplyAlpha(ShapeRenderer.argb(island.getColorA(), island.getColorR(), island.getColorG(), island.getColorB()), progress);
+        int panelColor = ShapeRenderer.multiplyAlpha(ShapeRenderer.argb(island.getColorA(), 0, 0, 0), progress);
 
-        LiquidGlassRenderer.draw(context, px, py, panelW, panelH, 10.5F, panelColor);
+        AaShapeRenderer.drawRoundedRect(context, px, py, panelW, panelH, 10.5F, panelColor);
 
         context.drawCenteredTextWithShadow(textRenderer, "Dynamic Island", (int) cx, (int) py + 12, 0xFFFFFFFF);
         context.drawText(textRenderer, "Title", titleInput.getX() - 6, titleInput.getY() - 14, 0xFFBFC4CC, false);

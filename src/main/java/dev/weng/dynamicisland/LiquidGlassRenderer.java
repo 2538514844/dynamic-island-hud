@@ -18,7 +18,7 @@ import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL30;
 
 final class LiquidGlassRenderer {
-    private static final boolean LIQUID_SHADER_REGISTRATION_ENABLED = true;
+    private static final boolean LIQUID_SHADER_REGISTRATION_ENABLED = false;
     private static final boolean LIQUID_SHADER_DRAW_ENABLED = true;
     private static final boolean BACKDROP_SAMPLING_ENABLED = true;
     private static final float PADDING = 9.0F;

@@ -50,7 +50,7 @@ final class DynamicIslandRenderer {
     private void renderGlassChrome(DrawContext context, IslandRenderState state, int backgroundColor) {
         float radius = glassRadius(state);
         int cover = ShapeRenderer.multiplyAlpha(backgroundColor, state.alpha());
-        LiquidGlassRenderer.draw(context, state.x(), state.y(), state.width(), state.height(), radius, cover);
+        AaShapeRenderer.drawRoundedRect(context, state.x(), state.y(), state.width(), state.height(), radius, cover);
     }
 
     private void renderDefaultContent(DrawContext context, IslandRenderState state, String title, String defaultMeta, float textSpacing) {
