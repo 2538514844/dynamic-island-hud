@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dynamic Island Authoring"
+  short_description: "Build Minecraft dynamic islands"
+  default_prompt: "Create or improve a Minecraft/Fabric dynamic island HUD with clean rounded edges and a configurable background."
